@@ -1,0 +1,54 @@
+server:
+  port: 8080
+  netty:
+    connection-timeout: 5000ms
+    # Increase max initial line length for large payloads
+    max-initial-line-length: 65536
+    max-header-size: 65536
+
+spring:
+  application:
+    name: sparkdb-api
+
+  data:
+    mongodb:
+      # Update credentials as needed
+      uri: mongodb://127.0.0.1:27017/sparkdb
+      database: sparkdb
+      # Auto-create indexes defined via @Indexed
+      auto-index-creation: false
+
+# MongoDB connection pool — tuned for 20K+ QPS
+sparkdb:
+  mongodb:
+    max-connection-pool-size: 300
+    min-connection-pool-size: 50
+    max-wait-queue-size: 5000
+    max-wait-time-ms: 3000
+    connect-timeout-ms: 5000
+    socket-timeout-ms: 10000
+    max-connection-idle-time-ms: 60000
+    max-connection-life-time-ms: 300000
+
+# Reactor Netty event loop — defaults to 2x CPU cores; raise for I/O-heavy workloads
+reactor:
+  netty:
+    ioWorkerCount: 32
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.sparkdb: INFO
+    org.springframework.data.mongodb.core: WARN

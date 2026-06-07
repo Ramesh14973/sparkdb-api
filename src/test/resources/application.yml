@@ -1,0 +1,10 @@
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.2
+
+spring:
+  data:
+    mongodb:
+      database: sparkdb-test

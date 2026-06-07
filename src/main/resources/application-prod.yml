@@ -1,0 +1,28 @@
+# Production profile — override with real MongoDB URI and tuned pool
+server:
+  port: 8080
+  netty:
+    connection-timeout: 5000ms
+
+spring:
+  data:
+    mongodb:
+      # Example with auth: mongodb://user:pass@host1:27017,host2:27017/sparkdb?replicaSet=rs0&authSource=admin
+      uri: ${MONGO_URI:mongodb://127.0.0.1:27017/sparkdb}
+      database: sparkdb
+
+sparkdb:
+  mongodb:
+    max-connection-pool-size: 500
+    min-connection-pool-size: 100
+    max-wait-queue-size: 10000
+    max-wait-time-ms: 5000
+    connect-timeout-ms: 3000
+    socket-timeout-ms: 8000
+    max-connection-idle-time-ms: 120000
+    max-connection-life-time-ms: 600000
+
+logging:
+  level:
+    com.sparkdb: WARN
+    root: WARN
